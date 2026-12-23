@@ -39,21 +39,36 @@ dl,dd{margin:0}
 .btn.ghost:hover{background:#fff;color:#000}
 .btns{display:flex;flex-wrap:wrap;gap:14px}
 
-/* hero: the logo's outline is a window; scrolling carries you through it */
-.gate{height:270vh;position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
-.world{position:absolute;inset:0;will-change:clip-path}
-.world img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;opacity:0;transition:opacity .9s;will-change:transform}
-.world img.on{opacity:1}
-.shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.25) 45%,rgba(0,0,0,.3));opacity:0;display:none}
-.stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.intro{position:absolute;inset:0;display:flex;align-items:center;padding-inline:max(var(--pad),calc(50% - 880px + var(--pad)))}
-.intro>div{max-width:min(54%,860px)}
-.intro p{font-size:clamp(1.1rem,1.45vw,1.4rem);line-height:1.5;color:var(--mute);margin:26px 0 36px;max-width:34ch}
-.arrive{position:absolute;left:0;right:0;bottom:0;padding:120px max(var(--pad),calc(50% - 880px + var(--pad))) clamp(24px,4vh,44px);opacity:0;visibility:hidden;display:flex;align-items:end;justify-content:space-between;gap:20px 40px;background:linear-gradient(0deg,rgba(0,0,0,.94) 30%,rgba(0,0,0,0))}
-.arrive h2{font-size:clamp(1.7rem,2.6vw,2.6rem)}
-.arrive p{font-size:clamp(1.02rem,1.25vw,1.25rem);line-height:1.45;margin-top:8px;color:#d3d9ec}
-.arrive .btn{flex:none}
+/* opening: the five main games, full covers */
+.show{position:relative;background:#000}
+.slides{position:relative;height:min(100svh,56.25vw);min-height:560px;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .8s}
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.slide::after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(0deg,#000 4%,rgba(0,0,0,.86) 38%,rgba(0,0,0,0))}
+.say{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 max(var(--pad),calc(50% - 880px + var(--pad))) 34px}
+.say h2{font-size:clamp(1.9rem,3vw,3.2rem)}
+.say p{font-size:clamp(1.02rem,1.3vw,1.3rem);line-height:1.45;color:#d3d9ec;margin:8px 0 20px;max-width:34ch}
+.picks{position:absolute;z-index:2;left:0;right:0;bottom:34px;display:flex;justify-content:flex-end;gap:12px;pointer-events:none}
+.picks button{pointer-events:auto;position:relative;flex:none;width:clamp(104px,10.5vw,190px);padding:0;border:0;background:none;cursor:pointer;border-radius:8px;overflow:hidden;opacity:.62;transition:opacity .2s;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.picks button:hover{opacity:1}
+.picks button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px #fff}
+.picks img{width:100%;height:auto}
+.picks i{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));transform:scaleX(0);transform-origin:0 0}
+.hello{padding-block:clamp(64px,8vw,130px) clamp(48px,6vw,96px)}
+.hello .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:24px clamp(32px,6vw,110px);align-items:end}
+.hello p{font-size:clamp(1.1rem,1.4vw,1.35rem);line-height:1.5;color:var(--mute)}
+.star{display:grid;grid-template-columns:1.65fr 1fr;gap:28px clamp(32px,5vw,96px);align-items:center;padding-block:clamp(28px,3.4vw,56px)}
+.star:nth-child(even){grid-template-columns:1fr 1.65fr}
+.star:nth-child(even) .cover{order:2}
+.star .cover{display:block;border-radius:12px;overflow:hidden}
+.star .cover img{width:100%;height:auto}
+.star h3{font-size:clamp(1.9rem,3.2vw,3.2rem);font-weight:650;letter-spacing:-.02em}
+.star p{color:var(--mute);font-size:1.15rem;margin-top:14px;max-width:36ch}
+.star ul{list-style:none;margin:24px 0 30px;padding:0}
+.star li{padding:12px 0;border-top:1px solid var(--line)}
+.star li:last-child{border-bottom:1px solid var(--line)}
+.grid.three{grid-template-columns:repeat(3,1fr)}
 
 .games{padding-block:clamp(80px,10vw,170px) clamp(80px,9vw,150px)}
 .games .headrow{display:flex;flex-wrap:wrap;gap:28px 48px;justify-content:space-between;align-items:end;margin-bottom:36px}
@@ -94,11 +109,11 @@ dl,dd{margin:0}
 .rows dt{color:var(--mute)}
 .rows dd{font-weight:500}
 
-.contact{position:relative;overflow:hidden;padding-block:clamp(90px,12vw,200px);border-top:1px solid var(--line)}
-.contact svg{position:absolute;right:-4vw;top:50%;height:135%;transform:translateY(-50%);opacity:.55}
-.contact .wrap{position:relative}
-.contact p{color:var(--mute);max-width:46ch;margin:20px 0 34px;font-size:1.15rem}
-.mail{font:600 clamp(1.25rem,3.2vw,3rem)/1.15 var(--display);letter-spacing:-.02em;color:#fff;overflow-wrap:anywhere;text-decoration-thickness:2px;text-decoration-color:var(--cyan)}
+.contact{padding-block:clamp(72px,8vw,140px);border-top:1px solid var(--line);background:linear-gradient(180deg,#000,#070b1c)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:36px clamp(40px,7vw,130px);align-items:center}
+.contact p{color:var(--mute);max-width:42ch;margin-top:18px;font-size:1.12rem}
+.reach .btns{margin-top:30px}
+.mail{font:600 clamp(1.3rem,3vw,3.2rem)/1.15 var(--display);letter-spacing:-.02em;color:#fff;overflow-wrap:anywhere;text-decoration-thickness:2px;text-decoration-color:var(--cyan)}
 .mail:hover{color:var(--cyan)}
 
 .foot{border-top:1px solid var(--line);padding-block:48px}
@@ -172,28 +187,34 @@ dl,dd{margin:0}
 .plist span{color:var(--mute)}
 .plist a:hover strong,.plist a:hover span{color:var(--cyan)}
 
-@media (max-width:1100px){.grid,.grid.some{grid-template-columns:repeat(2,1fr)}.strip dl{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1100px){.grid.three,.grid,.grid.some{grid-template-columns:repeat(2,1fr)}.strip dl{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:820px){
   .kit .wrap,.feat,.spec .wrap,.cols{grid-template-columns:minmax(0,1fr)}
   .toc{position:static}
-  .intro{align-items:flex-start}
-  .intro>div{max-width:none;padding-top:112px}
-  .intro p{margin:16px 0 24px}
-  .intro .ghost{display:none}
+  .hello .wrap,.star,.star:nth-child(even),.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .star:nth-child(even) .cover{order:0}
+  .show{padding-top:72px}
+  .slides{height:auto;min-height:0;display:grid}
+  .slide{position:relative;inset:auto;grid-area:1/1}
+  .slide>img{position:static;height:auto}
+  .slide::after{display:none}
+  .say{position:static;padding:22px var(--pad) 0}
+  .picks{position:static;margin-top:26px;gap:8px;justify-content:stretch}
+  .picks button{flex:1;width:auto;min-width:0;border-radius:5px}
   .pair,.title .wrap{grid-template-columns:1fr}
   .title .btn{justify-self:start}
   .art{padding-top:72px}
   .art img{height:auto;aspect-ratio:16/9}
-  .arrive{flex-direction:column;align-items:flex-start}
+  
   .top .wrap{height:72px}
   .logo img{width:134px}
 }
 @media (max-width:600px){
-  .grid,.grid.some{grid-template-columns:1fr;gap:28px}
+  .grid.three,.grid,.grid.some{grid-template-columns:1fr;gap:28px}
   .tile.big{grid-column:auto;grid-row:auto}
   .tile.big .pic{aspect-ratio:16/9;flex:none}
   .top nav .hide{display:none}
   .plist a{grid-template-columns:104px 1fr;gap:4px 18px}
   .plist img{width:104px;grid-row:span 2}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.world img,.tile .alt{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide,.tile .alt{transition:none}}
