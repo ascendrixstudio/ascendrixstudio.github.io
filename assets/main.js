@@ -1,4 +1,8 @@
 (function () {
+  var top = document.querySelector('.top');
+  function bar() { top.classList.toggle('solid', scrollY > 40); }
+  bar(); addEventListener('scroll', bar, { passive: true });
+
   var show = document.querySelector('.show');
   if (!show) return;
   var slides = [].slice.call(show.querySelectorAll('.slide')), picks = [].slice.call(show.querySelectorAll('.picks button'));
