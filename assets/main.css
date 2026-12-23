@@ -146,6 +146,9 @@ dl,dd{margin:0}
 .feat li:first-child{padding-top:0}
 .feat li:last-child{border:0}
 .feats{margin-top:clamp(48px,6vw,96px)}
+.qa{margin-top:clamp(28px,3vw,48px)}
+.qa .feat{padding-block:24px}
+.qa h3{font-size:1.3rem}
 .pair{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:20px}
 .pair img{width:100%;height:auto;border-radius:10px}
 .spec{padding-block:clamp(64px,8vw,130px)}
